@@ -60,7 +60,19 @@ html{scroll-behavior:smooth}
 </header>
 
 <section style="max-width: 1040px; margin: 0 auto; padding: 24px 24px 80px">
-<div class="rv" id="video" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; background: #F0EEE6; border: 2px dashed #D9D5C8; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #6b6a65">Screen recording: ClosedLid in action</div>
+<div class="rv shots" id="video">
+<figure><img src="img/shot-1-town.jpg" alt="A town at night: someone at a screen in every window" loading="lazy" width="540" height="960"><figcaption>Everyone stuck at the desk</figcaption></figure>
+<figure><img src="img/shot-2-found.jpg" alt="A kid at his desk finds ClosedLid" loading="lazy" width="540" height="960"><figcaption>Meet ClosedLid</figcaption></figure>
+<figure><img src="img/shot-3-closed.jpg" alt="The lid is closed and Claude is still working" loading="lazy" width="540" height="960"><figcaption>Lid closed, still working</figcaption></figure>
+<figure><img src="img/shot-4-approve.jpg" alt="Approving Claude's question on a phone from the park" loading="lazy" width="540" height="960"><figcaption>Approve from anywhere</figcaption></figure>
+</div>
+<style>
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.shots img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:block;box-shadow:0 10px 30px rgba(20,20,19,.12)}
+.shots figcaption{font-size:15px;color:#6b6a65;text-align:center}
+@media (max-width:720px){.shots{grid-template-columns:repeat(2,1fr)}}
+</style>
 </section>
 
 <section id="how" style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 90px">
