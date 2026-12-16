@@ -61,17 +61,18 @@ html{scroll-behavior:smooth}
 
 <section style="max-width: 1040px; margin: 0 auto; padding: 24px 24px 80px">
 <div class="rv shots" id="video">
-<figure><img src="img/shot-1-town.jpg" alt="A town at night: someone at a screen in every window" loading="lazy" width="540" height="960"><figcaption>Everyone stuck at the desk</figcaption></figure>
-<figure><img src="img/shot-2-found.jpg" alt="A kid at his desk finds ClosedLid" loading="lazy" width="540" height="960"><figcaption>Meet ClosedLid</figcaption></figure>
-<figure><img src="img/shot-3-closed.jpg" alt="The lid is closed and Claude is still working" loading="lazy" width="540" height="960"><figcaption>Lid closed, still working</figcaption></figure>
-<figure><img src="img/shot-4-approve.jpg" alt="Approving Claude's question on a phone from the park" loading="lazy" width="540" height="960"><figcaption>Approve from anywhere</figcaption></figure>
+<figure><div class="frame"><img src="img/app-setup.png" alt="ClosedLid Setup window: install for you only, start with Windows, connect to Claude Code" loading="lazy" width="756" height="446"></div><figcaption>1. Install in one click, no admin needed</figcaption></figure>
+<figure><div class="frame"><img src="img/app-pairing.png" alt="Pair ClosedLid with Telegram: confirm the 6-digit code" loading="lazy" width="436" height="391"></div><figcaption>2. Pair your own Telegram bot with a 6-digit code</figcaption></figure>
+<figure><div class="frame"><img src="img/app-settings.png" alt="ClosedLid settings: lid-closed mode, battery guard, Telegram alerts and approvals" loading="lazy" width="914" height="852"></div><figcaption>3. Choose what reaches your phone</figcaption></figure>
+<figure><div class="frame"><img src="img/app-license.png" alt="ClosedLid license window: buy a license and paste the key" loading="lazy" width="485" height="504"></div><figcaption>4. Activate with the key from your email</figcaption></figure>
 </div>
 <style>
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
-.shots img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:block;box-shadow:0 10px 30px rgba(20,20,19,.12)}
-.shots figcaption{font-size:15px;color:#6b6a65;text-align:center}
-@media (max-width:720px){.shots{grid-template-columns:repeat(2,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.shots .frame{aspect-ratio:4/3;border-radius:24px;background:#F0EEE6;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.shots img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(20,20,19,.16)}
+.shots figcaption{font-size:16px;color:#5e5d59;text-align:center}
+@media (max-width:720px){.shots{grid-template-columns:1fr}}
 </style>
 </section>
 
