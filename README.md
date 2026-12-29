@@ -8,3 +8,4 @@ Free for 7 days, then $10 once per PC. Windows 10 and 11. Not affiliated with An
 - Download: https://github.com/closedlidhelp/closedlidhelp.github.io/releases/latest/download/ClosedLid.zip
 - [Keep Claude Code running with the lid closed: the free ways too](https://closedlidhelp.github.io/claude-lid-closed.html)
 - [Approve Claude Code requests from your phone](https://closedlidhelp.github.io/claude-telegram.html)
+- [Claude Code stopped halfway: how to continue](https://closedlidhelp.github.io/claude-stopped.html)
