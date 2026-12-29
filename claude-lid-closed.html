@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to keep Claude Code running on Windows with the lid closed</title>
+<meta name="description" content="Claude Code stops when your Windows laptop sleeps. Free ways to keep it running with the lid closed: the lid setting, powercfg, PowerToys Awake, and what each one misses.">
+<link rel="canonical" href="https://closedlidhelp.github.io/claude-lid-closed.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F5;color:#141413;font-family:Outfit,sans-serif;font-size:18px;line-height:29px}
+main,nav{max-width:720px;margin:0 auto;padding:22px 24px}
+main{padding-bottom:90px}
+nav a{font-size:22px;font-weight:800;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+nav span{width:18px;height:18px;border-radius:6px;background:#D97757}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-1px;margin:24px 0 20px}
+h2{font-size:28px;line-height:1.2;margin:48px 0 12px}
+p,li{color:#3d3c38}
+main a{color:#C1532F}
+pre{background:#141413;color:#FAF9F5;padding:18px 20px;border-radius:16px;overflow-x:auto;font-size:14px;line-height:23px}
+.box{background:#F0EEE6;border-radius:24px;padding:24px 28px;margin:24px 0}
+.box p{margin:0}
+main a.btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:99px;background:#D97757;color:#141413;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<nav><a href="/"><span></span>ClosedLid</a></nav>
+<main>
+<h1>How to keep Claude Code running on Windows with the lid closed</h1>
+<p>Claude Code runs on your computer. When a Windows laptop goes to sleep, the task stops in the middle, and by default closing the lid puts it to sleep. Here is how to change that. The first three ways are free.</p>
+
+<div class="box"><p><b>Short answer:</b> set "When I close the lid" to "Do nothing" in Control Panel, and set sleep to "Never" while plugged in. That's enough if you leave the laptop on a desk with a charger.</p></div>
+
+<h2>1. Change the lid setting</h2>
+<ol>
+<li>Open Control Panel, then Hardware and Sound, then Power Options.</li>
+<li>Click "Choose what closing the lid does".</li>
+<li>Set "When I close the lid" to "Do nothing" and save.</li>
+<li>Then open Settings, System, Power, and set sleep to "Never" while plugged in. Without this the PC can still fall asleep from being idle.</li>
+</ol>
+<p>The catch: it stays that way. Next time you close the laptop with nothing running, it keeps running too, and the battery drains.</p>
+
+<h2>2. Do the same from a terminal</h2>
+<p>To turn it on while plugged in:</p>
+<pre>powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+powercfg /setactive SCHEME_CURRENT</pre>
+<p>To go back to sleep on lid close, run the same lines with <b>1</b> instead of <b>0</b>. For battery, use <b>/setdcvalueindex</b>. You can put the two versions in two scripts and run one before a long task and one after it.</p>
+
+<h2>3. PowerToys Awake, if the lid stays open</h2>
+<p><a href="https://learn.microsoft.com/windows/powertoys/awake">Awake</a> is a free Microsoft tool that stops the PC from sleeping when it's idle. It doesn't change what closing the lid does, so you still need step 1 for that.</p>
+
+<h2>What about permission questions?</h2>
+<p>Staying awake is half of it. If Claude Code asks for permission after you walk away, it waits until you're back. You can allow safe commands ahead of time in Claude Code's permission settings, or use Claude Code's own <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> to continue a session from your phone. The PC still has to be awake for that.</p>
+
+<h2>Before you put it in a bag</h2>
+<p>A running laptop gets warm, and in a closed bag the heat has nowhere to go. A short walk with a light task is one thing. For hours of heavy work, leave it on a hard surface with air around it.</p>
+
+<h2>4. Do it automatically</h2>
+<p>I got tired of switching the setting back and forth, so I made ClosedLid. It's a small Windows tray app that:</p>
+<ul>
+<li>keeps the PC awake only while Claude Code is working, even with the lid closed, then puts your lid setting back</li>
+<li>lets the PC sleep if the battery runs low</li>
+<li>sends permission questions to your own Telegram bot, so you can approve or deny from your phone</li>
+</ul>
+<p>It's free for 7 days with everything on and no card. After that it's $10 once. If the free ways above are enough for you, use them.</p>
+<a class="btn" href="https://github.com/closedlidhelp/closedlidhelp.github.io/releases/latest/download/ClosedLid.zip">Try it free for 7 days</a>
+<p style="font-size:14px">Windows 10 and 11. Not affiliated with Anthropic.</p>
+</main>
+</body>
+</html>
