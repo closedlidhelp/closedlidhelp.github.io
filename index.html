@@ -38,11 +38,18 @@ html{scroll-behavior:smooth}
   #price>div>div:first-of-type{font-size:60px!important}
 }
 </style>
+<style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:10;padding:12px 18px;border-radius:12px;background:#141413;color:#FAF9F5!important;font-family:Outfit,sans-serif;font-size:16px}
+.skip:focus{left:8px}
+a:focus-visible,pre:focus-visible{outline:3px solid #141413;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover{transform:none!important}}
+</style>
 </head>
 <body>
 
 <div style="font-family: Outfit, sans-serif; color: #141413; background: #FAF9F5; min-height: 100vh">
-<nav style="max-width: 1120px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
 <a href="#" style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800"><span style="width: 18px; height: 18px; border-radius: 6px; background: #D97757"></span>ClosedLid</a>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 16px; color: #5e5d59">
 <a href="#how">How it works</a><a href="#features">Features</a><a href="#price">Pricing</a><a href="#faq">FAQ</a>
@@ -50,9 +57,10 @@ html{scroll-behavior:smooth}
 </div>
 </nav>
 
+<main id="main" tabindex="-1" style="outline:none">
 <header style="max-width: 900px; margin: 0 auto; padding: 72px 24px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
 <span style="padding: 7px 14px; border-radius: 99px; background: #F0EEE6; font-size: 14px; font-weight: 500; color: #5e5d59">For Claude Code on Windows</span>
-<h1 style="margin: 0; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; font-weight: 800; letter-spacing: -2px">Close the lid.<br><span style="color: #C1532F">Claude keeps working.</span></h1>
+<h1 style="margin: 0; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; font-weight: 800; letter-spacing: -2px">Close the lid.<br><span style="color: #B04A28">Claude keeps working.</span></h1>
 <p style="margin: 0; max-width: 620px; font-size: 20px; line-height: 30px; color: #5e5d59">ClosedLid keeps your PC awake while Claude Code works, even with the lid closed, and sends every question to your phone on Telegram. Approve, deny, or give the next instruction from anywhere.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
 <a class="btn" href="https://github.com/closedlidhelp/closedlidhelp.github.io/releases/latest/download/ClosedLid.zip" style="padding: 16px 28px; border-radius: 99px; background: #D97757; color: #141413; font-size: 18px; font-weight: 700">Try free for 7 days</a>
@@ -107,12 +115,10 @@ html{scroll-behavior:smooth}
 
 <section id="price" style="max-width: 1120px; margin: 0 auto; padding: 100px 24px; display: flex; justify-content: center">
 <div class="rv" style="width: 100%; max-width: 460px; padding: 40px; border-radius: 32px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(20,20,19,.10); display: flex; flex-direction: column; gap: 18px; text-align: center">
-<span style="font-size: 16px; font-weight: 700; color: #C1532F">ClosedLid license</span>
+<span style="font-size: 16px; font-weight: 700; color: #B04A28">ClosedLid license</span>
 <div style="font-size: 72px; font-weight: 800; letter-spacing: -2px">$10</div>
 <p style="margin: 0; font-size: 17px; color: #5e5d59">Free for 7 days. Then one payment, one license per PC.</p>
-<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; text-align: left; padding: 8px 20px">
-<span>Keeps Claude Code running with the lid closed</span><span>Telegram alerts, Approve / Deny, next instruction</span><span>Free updates for this version</span><span>Windows 10 and 11</span>
-</div>
+<ul style="margin: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 16px; text-align: left; padding: 8px 20px"><li>Keeps Claude Code running with the lid closed</li><li>Telegram alerts, Approve / Deny, next instruction</li><li>Free updates for this version</li><li>Windows 10 and 11</li></ul>
 <a class="btn" href="https://github.com/closedlidhelp/closedlidhelp.github.io/releases/latest/download/ClosedLid.zip" style="padding: 15px; border-radius: 99px; background: #F0EEE6; font-size: 17px; font-weight: 700">1. Try free for 7 days</a>
 <a class="btn" href="https://buy.polar.sh/polar_cl_r3OwEZozWJUYf9kWXKxQiBQLG3h4vikWL52Rr47LeT9" style="padding: 15px; border-radius: 99px; background: #D97757; color: #141413; font-size: 17px; font-weight: 700">2. Buy when you want to keep it</a>
 </div>
@@ -124,14 +130,15 @@ html{scroll-behavior:smooth}
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">Why does Windows show a blue warning when I install?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">ClosedLid is a new app from a solo developer and isn't signed with a paid certificate, so Windows says "Windows protected your PC". If you're OK with that, click "More info", then "Run anyway". Only do this with the file you downloaded from this site.</p></div>
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">What does it change on my PC?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">It adds its hooks to Claude Code's settings file and saves a backup first. While Claude works it sets the lid to "Do nothing", then puts your own setting back. Uninstalling removes its hooks.</p></div>
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">What happens after the 7 days?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">ClosedLid stops keeping your PC awake and sending alerts until you enter a license key. Nothing is charged, and Claude Code keeps working as usual.</p></div>
-<div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">Can I do this without an app?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">Yes, partly. <a href="claude-lid-closed.html" style="color: #C1532F; text-decoration: underline">Here are the free ways to keep Claude Code running with the lid closed</a>, and <a href="claude-telegram.html" style="color: #C1532F; text-decoration: underline">to get its requests on your phone.</a></p></div>
+<div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">Can I do this without an app?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">Yes, partly. <a href="claude-lid-closed.html" style="color: #B04A28; text-decoration: underline">Here are the free ways to keep Claude Code running with the lid closed</a>, and <a href="claude-telegram.html" style="color: #B04A28; text-decoration: underline">to get its requests on your phone.</a></p></div>
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">What is the computer code?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">Each license works on one PC. Install ClosedLid, click its icon next to the clock and copy the code. You paste it when you buy.</p></div>
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">Does it work on Mac?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">Not yet. ClosedLid is for Windows 10 and 11.</p></div>
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">New PC?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">Reply to your license email with the new computer code and you get a new key.</p></div>
 <div class="rv" style="padding: 24px 28px; border-radius: 24px; background: #F0EEE6"><h3 style="margin: 0 0 8px; font-size: 20px">Where do my messages go?</h3><p style="margin: 0; font-size: 16px; line-height: 25px; color: #5e5d59">Only to your own Telegram bot. ClosedLid has no account and no server of its own.</p></div>
 </section>
 
-<footer style="border-top: 1px solid #E5E2D8; padding: 28px 24px; text-align: center; font-size: 14px; color: #6b6a65">ClosedLid. Not affiliated with Anthropic. Payments by Polar.</footer>
+</main>
+<footer style="border-top: 1px solid #E5E2D8; padding: 28px 24px; text-align: center; font-size: 14px; color: #6b6a65">ClosedLid. Not affiliated with Anthropic. Payments by Polar. <a href="accessibility.html" style="text-decoration: underline">Accessibility</a></footer>
 </div>
 
 </body>
