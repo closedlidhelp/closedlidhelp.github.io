@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code stopped halfway? How to continue on Windows</title>
+<meta name="description" content="Claude Code stopped in the middle of a task because the PC slept or the window closed. How to continue the same conversation, check what was finished, and stop it happening again.">
+<link rel="canonical" href="https://closedlidhelp.github.io/claude-stopped.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F5;color:#141413;font-family:Outfit,sans-serif;font-size:18px;line-height:29px}
+main,nav{max-width:720px;margin:0 auto;padding:22px 24px}
+main{padding-bottom:90px}
+nav a{font-size:22px;font-weight:800;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+nav span{width:18px;height:18px;border-radius:6px;background:#D97757}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-1px;margin:24px 0 20px}
+h2{font-size:28px;line-height:1.2;margin:48px 0 12px}
+p,li{color:#3d3c38}
+main a{color:#B04A28}
+pre{background:#141413;color:#FAF9F5;padding:18px 20px;border-radius:16px;overflow-x:auto;font-size:14px;line-height:23px}
+.box{background:#F0EEE6;border-radius:24px;padding:24px 28px;margin:24px 0}
+.box p{margin:0}
+main a.btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:99px;background:#D97757;color:#141413;font-weight:700;text-decoration:none}
+</style>
+<style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:10;padding:12px 18px;border-radius:12px;background:#141413;color:#FAF9F5!important;font-family:Outfit,sans-serif;font-size:16px}
+.skip:focus{left:8px}
+a:focus-visible,pre:focus-visible{outline:3px solid #141413;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover{transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><a href="/"><span></span>ClosedLid</a></nav>
+<main id="main" tabindex="-1" style="outline:none">
+<h1>Claude Code stopped halfway? Here's how to continue</h1>
+<p>You left Claude Code working on a long task, came back, and it isn't done. Most of the time the conversation is saved and you can carry on. You don't need any extra app for the first four steps.</p>
+
+<h2>1. See if it's really stopped</h2>
+<p>If the window is still open, look at the last lines first.</p>
+<ul>
+<li><b>It's asking a question.</b> Claude was waiting for your permission. Answer it and it carries on.</li>
+<li><b>It shows an error, or nothing moves after the PC slept.</b> Type <b>continue where you left off</b> and press Enter.</li>
+</ul>
+
+<h2>2. If the window closed, open the same conversation</h2>
+<p>Open a terminal in the <b>same project folder</b> as before. Claude Code ties each conversation to its folder. Then run:</p>
+<pre tabindex="0" role="region" aria-label="Command to copy">claude --continue</pre>
+<p>That opens the most recent conversation in that folder. To pick an older one from a list:</p>
+<pre tabindex="0" role="region" aria-label="Command to copy">claude --resume</pre>
+<p>By default, conversations are kept on your PC for 30 days. The <a href="https://code.claude.com/docs/en/sessions">sessions page</a> in the Claude Code docs has the details.</p>
+
+<h2>3. Check what was finished before you go on</h2>
+<p>The conversation comes back, but commands that were running in the background don't. Something may be half done. Paste this first:</p>
+<pre tabindex="0" role="region" aria-label="Message to copy" style="white-space:pre-wrap">You were interrupted. Before changing anything, check which steps are finished, which are half done, and which commands need to run again. Then tell me the plan.</pre>
+<p>If the last edits look wrong, type <b>/rewind</b> to go back to an earlier point. It covers Claude's own file edits, not changes made by commands it ran, so <a href="https://code.claude.com/docs/en/checkpointing">read what it restores</a> first.</p>
+
+<h2>4. Stop it happening again</h2>
+<p>Claude Code runs on your computer, so when a laptop sleeps, the work stops too. The usual reasons:</p>
+<ul>
+<li><b>You closed the lid, or the PC went to sleep by itself.</b> Here are <a href="claude-lid-closed.html">the free ways to keep it running with the lid closed</a>.</li>
+<li><b>It was waiting for permission.</b> Here's <a href="claude-telegram.html">how to answer from your phone</a>.</li>
+</ul>
+<p>Another option is to run the task in the cloud with <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code on the web</a>. It keeps going after you close your laptop.</p>
+
+<h2>5. Or let an app handle it</h2>
+<p>I made ClosedLid because this kept happening to me. It keeps a Windows PC awake only while Claude Code is working, even with the lid closed, and sends permission requests to your own Telegram bot with Approve and Deny buttons.</p>
+<p>It's free for 7 days with everything on and no card. After that it's $10 once. If the free ways are enough for you, use them.</p>
+<a class="btn" href="https://github.com/closedlidhelp/closedlidhelp.github.io/releases/latest/download/ClosedLid.zip">Try it free for 7 days</a>
+<p style="font-size:14px">Windows 10 and 11. Not affiliated with Anthropic.</p>
+</main>
+<footer style="max-width:720px;margin:0 auto;padding:0 24px 40px;font-size:15px"><a href="accessibility.html" style="color:#B04A28">Accessibility</a></footer>
+</body>
+</html>
