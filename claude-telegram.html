@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to approve Claude Code requests from your phone</title>
+<meta name="description" content="Claude Code waits when it needs permission. Ways to answer from your phone: Remote Control, a free Telegram alert you can set up yourself, and Approve / Deny buttons in Telegram on Windows.">
+<link rel="canonical" href="https://closedlidhelp.github.io/claude-telegram.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F5;color:#141413;font-family:Outfit,sans-serif;font-size:18px;line-height:29px}
+main,nav{max-width:720px;margin:0 auto;padding:22px 24px}
+main{padding-bottom:90px}
+nav a{font-size:22px;font-weight:800;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+nav span{width:18px;height:18px;border-radius:6px;background:#D97757}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-1px;margin:24px 0 20px}
+h2{font-size:28px;line-height:1.2;margin:48px 0 12px}
+p,li{color:#3d3c38}
+main a{color:#C1532F}
+pre{background:#141413;color:#FAF9F5;padding:18px 20px;border-radius:16px;overflow-x:auto;font-size:14px;line-height:23px}
+.box{background:#F0EEE6;border-radius:24px;padding:24px 28px;margin:24px 0}
+.box p{margin:0}
+main a.btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:99px;background:#D97757;color:#141413;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<nav><a href="/"><span></span>ClosedLid</a></nav>
+<main>
+<h1>How to approve Claude Code requests from your phone</h1>
+<p>You give Claude Code a long task and walk away. Two minutes later it asks for permission, and it waits until you come back. Here are the ways around that. The first three are free.</p>
+
+<h2>1. Ask less often</h2>
+<p>In Claude Code, type <b>/permissions</b> and allow the commands you always say yes to, such as running your tests. Keep asking for anything that deletes files, pushes code or spends money.</p>
+
+<h2>2. Use Remote Control</h2>
+<p>Claude Code has its own <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, which lets you continue a session that runs on your PC from your phone. Try this first. The PC has to stay awake while you're away.</p>
+
+<h2>3. Send yourself a Telegram alert</h2>
+<p>This tells you Claude needs you. You still answer on the PC.</p>
+<ol>
+<li>In Telegram, open <b>@BotFather</b>, send <b>/newbot</b> and copy the token it gives you.</li>
+<li>Send your new bot any message, then open <b>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</b> in your browser and find your chat id.</li>
+<li>Add this to <b>.claude/settings.json</b> in your user folder. If the file already has "hooks", add only the "Notification" part to it.</li>
+</ol>
+<pre>{
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -d chat_id=&lt;CHAT_ID&gt; -d \"text=Claude Code needs you\" https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage"
+          }
+        ]
+      }
+    ]
+  }
+}</pre>
+<p>Treat the token like a password. Don't put it in a project folder you share or push to GitHub.</p>
+
+<h2>4. Approve / Deny buttons in Telegram</h2>
+<p>I made ClosedLid for the whole thing on Windows. When you're away from the PC, the request arrives in your own Telegram bot with Approve and Deny buttons, and Claude carries on when you tap. When Claude finishes, you can reply with the next instruction. It also keeps the PC awake while Claude works, <a href="claude-lid-closed.html">even with the lid closed</a>.</p>
+<p>It's free for 7 days with everything on and no card. After that it's $10 once. If one of the free ways is enough for you, use it.</p>
+<a class="btn" href="https://github.com/closedlidhelp/closedlidhelp.github.io/releases/latest/download/ClosedLid.zip">Try it free for 7 days</a>
+<p style="font-size:14px">Windows 10 and 11. Not affiliated with Anthropic.</p>
+</main>
+</body>
+</html>
