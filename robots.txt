@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://closedlidhelp.github.io/sitemap.xml
