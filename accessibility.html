@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | ClosedLid</title>
+<meta name="description" content="What the ClosedLid website does for accessibility, what is not perfect yet, and how to report a problem.">
+<link rel="canonical" href="https://closedlidhelp.github.io/accessibility.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F5;color:#141413;font-family:Outfit,sans-serif;font-size:18px;line-height:29px}
+main,nav{max-width:720px;margin:0 auto;padding:22px 24px}
+main{padding-bottom:90px}
+nav a{font-size:22px;font-weight:800;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+nav span{width:18px;height:18px;border-radius:6px;background:#D97757}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-1px;margin:24px 0 20px}
+h2{font-size:28px;line-height:1.2;margin:48px 0 12px}
+p,li{color:#3d3c38}
+main a{color:#B04A28}
+pre{background:#141413;color:#FAF9F5;padding:18px 20px;border-radius:16px;overflow-x:auto;font-size:14px;line-height:23px}
+.box{background:#F0EEE6;border-radius:24px;padding:24px 28px;margin:24px 0}
+.box p{margin:0}
+main a.btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:99px;background:#D97757;color:#141413;font-weight:700;text-decoration:none}
+</style>
+<style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:10;padding:12px 18px;border-radius:12px;background:#141413;color:#FAF9F5!important;font-family:Outfit,sans-serif;font-size:16px}
+.skip:focus{left:8px}
+a:focus-visible,pre:focus-visible{outline:3px solid #141413;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover{transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><a href="/"><span></span>ClosedLid</a></nav>
+<main id="main" tabindex="-1" style="outline:none">
+<h1>Accessibility</h1>
+<p>I want everyone to be able to use this website. I work toward the WCAG 2.1 level AA guidelines.</p>
+<h2>What the site does</h2>
+<ul>
+<li>Works with a keyboard, with a visible outline on the selected link and a "Skip to content" link.</li>
+<li>Has headings, page areas and image descriptions for screen readers.</li>
+<li>Uses text colors with enough contrast.</li>
+<li>Turns animations off if your device is set to reduce motion.</li>
+<li>Can be zoomed, and fits small screens.</li>
+</ul>
+<h2>What may not be perfect</h2>
+<p>I checked the site myself, with automatic checks and a keyboard. It has not been reviewed by an accessibility expert or tested with every screen reader. The payment page belongs to Polar and the downloads are on GitHub, so I don't control those pages. The ClosedLid app and the PDF guide have not been checked for accessibility.</p>
+<h2>Found a problem?</h2>
+<p><a href="https://github.com/closedlidhelp/closedlidhelp.github.io/issues">Open an issue on GitHub</a> and tell me the page and what went wrong. I'll do my best to fix it. If you already have a license, you can also reply to your license email.</p>
+<p>Last updated: December 29, 2026.</p>
+</main>
+</body>
+</html>
